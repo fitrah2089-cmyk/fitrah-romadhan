@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesehatan | Buku Panduan Madrasah - Fitrah Ramadhan</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); color: #1e293b; line-height: 1.7; }
+  
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    color: white; padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-container {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .logo { font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+  .logo span { font-size: 1.8rem; }
+  .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .nav-links a {
+    color: white; text-decoration: none; font-weight: 500;
+    padding: 0.5rem 1rem; border-radius: 6px; transition: 0.3s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d9488 0%, #065f46 100%);
+    color: white; padding: 5rem 2rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '📚'; position: absolute; font-size: 25rem;
+    opacity: 0.05; top: -50px; right: -50px;
+  }
+  .hero::after {
+    content: '☪'; position: absolute; font-size: 20rem;
+    opacity: 0.05; bottom: -50px; left: -50px;
+  }
+  .hero .badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1.5rem; border-radius: 50px;
+    font-size: 0.9rem; margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3);
+  }
+  .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; }
+  .hero .subtitle { font-size: 1.3rem; margin-bottom: 1.5rem; opacity: 0.95; }
+  .hero p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 2rem; opacity: 0.9; }
+  
+  /* COVER BUKU */
+  .cover-container {
+    margin: 2rem auto;
+    max-width: 300px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    transition: transform 0.5s, box-shadow 0.5s;
+    border: 5px solid rgba(255,255,255,0.3);
+  }
+  .cover-img:hover {
+    transform: scale(1.05) rotateY(5deg);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+  
+  /* BUTTON */
+  .btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    transition: 0.3s; border: none; cursor: pointer; font-size: 1.1rem;
+    margin: 0.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #78350f; box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(251, 191, 36, 0.6); }
+  .btn-secondary {
+    background: white; color: #0d9488;
+    border: 2px solid white;
+  }
+  .btn-secondary:hover { background: transparent; color: white; }
+  
+  /* CONTAINER */
+  .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+  
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center; margin-bottom: 3rem;
+  }
+  .section-title h2 {
+    font-size: 2.5rem; color: #0f766e; margin-bottom: 1rem;
+    position: relative; display: inline-block;
+  }
+  .section-title h2::after {
+    content: ''; position: absolute; bottom: -10px; left: 50%;
+    transform: translateX(-50%); width: 80px; height: 4px;
+    background: linear-gradient(90deg, #0d9488, #f59e0b);
+    border-radius: 2px;
+  }
+  .section-title p { color: #64748b; font-size: 1.1rem; }
+  
+  /* FEATURES */
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; margin-bottom: 4rem;
+  }
+  .feature-card {
+    background: white; padding: 2.5rem; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-top: 5px solid #0d9488;
+    transition: 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(13,148,136,0.15); }
+  .feature-card .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .feature-card h3 { color: #0f766e; margin-bottom: 1rem; font-size: 1.5rem; }
+  .feature-card p { color: #64748b; }
+  
+  /* CHAPTERS */
+  .chapters-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .chapter-card {
+    background: white; padding: 2rem; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #0d9488;
+    transition: 0.3s; position: relative; overflow: hidden;
+  }
+  .chapter-card::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, rgba(13,148,136,0.1), transparent);
+    border-radius: 0 0 0 100%;
+  }
+  .chapter-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(13,148,136,0.15); }
+  .chapter-card .number {
+    display: inline-block; background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white; width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem;
+  }
+  .chapter-card h3 { color: #0f766e; margin-bottom: 0.8rem; font-size: 1.3rem; }
+  .chapter-card p { color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .chapter-card .btn {
+    padding: 0.7rem 1.5rem; font-size: 0.95rem;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+  }
+  .chapter-card.uts { border-left-color: #7c3aed; }
+  .chapter-card.uts .number { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+  .chapter-card.uas { border-left-color: #f59e0b; }
+  .chapter-card.uas .number { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  
+  /* AUTHOR */
+  .author-section {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ccfbf1 100%);
+    padding: 4rem 2rem; margin: 4rem 0;
+  }
+  .author-card {
+    max-width: 800px; margin: 0 auto;
+    background: white; padding: 3rem; border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .author-photo {
+    margin: 0 auto 1.5rem;
+    max-width: 200px;
+  }
+  .author-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #0d9488;
+    box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
+    transition: transform 0.3s;
+  }
+  .author-img:hover { transform: scale(1.1); }
+  .author-card h3 { color: #0f766e; font-size: 2rem; margin-bottom: 0.5rem; }
+  .author-title { color: #0d9488; font-weight: 600; margin-bottom: 0.3rem; }
+  .author-institution { color: #64748b; margin-bottom: 1.5rem; }
+  .author-bio { color: #475569; margin-bottom: 2rem; font-size: 1.05rem; }
+  .author-email {
+    display: inline-block; background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white; padding: 0.8rem 2rem; border-radius: 50px;
+    text-decoration: none; font-weight: 600;
+    transition: 0.3s;
+  }
+  .author-email:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(13,148,136,0.4); }
+  
+  /* FOOTER */
+  footer {
+    background: #0f766e; color: white;
+    padding: 2.5rem 2rem; text-align: center;
+  }
+  footer p { margin-bottom: 0.5rem; }
+  footer .copyright { opacity: 0.9; }
+  footer .institution { opacity: 0.8; font-size: 0.9rem; }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero .subtitle { font-size: 1.1rem; }
+    .section-title h2 { font-size: 2rem; }
+    .nav-links { gap: 0.5rem; }
+    .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+    .author-img { width: 150px; height: 150px; }
+    .author-card { padding: 2rem 1.5rem; }
+  }
+  
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeInUp 0.8s ease-out; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-container">
+    <div class="logo"><span>📚</span> KESEHATAN</div>
+    <nav class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang Buku</a>
+      <a href="#chapters">Daftar Bab</a>
+      <a href="#author">Penulis</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <span class="badge">📖 Buku Panduan Tingkat Madrasah</span>
+  <h1>Menuju Generasi Sehat & Berakhlak Mulia</h1>
+  <p class="subtitle">Panduan Kesehatan Islami yang Komprehensif</p>
+  <p>Sebuah komprehensif panduan kesehatan yang mengintegrasikan ilmu medis modern dengan nilai-nilai Islami, dirancang khusus untuk siswa madrasah agar tumbuh menjadi pribadi yang sehat jasmani dan rohani.</p>
+  
+  <!-- FOTO COVER BUKU -->
+  <div class="cover-container">
+    <img src="cover.jpeg" alt="Cover Buku" class="cover-img" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%230d9488%22 width=%22300%22 height=%22400%22/><text x=%22150%22 y=%22200%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2220%22>?? Cover Buku</text></svg>';">
+  </div>
+  
+  <div>
+    <a href="#chapters" class="btn btn-primary">📖 Jelajahi Isi Buku</a>
+    <a href="#about" class="btn btn-secondary">ℹ️ Tentang Buku</a>
+  </div>
+</section>
+
+<!-- TENTANG BUKU -->
+<section id="about" class="container">
+  <div class="section-title">
+    <h2>Mengapa Buku Ini Penting?</h2>
+    <p>Tiga keunggulan utama yang membuat buku ini berbeda</p>
+  </div>
+  
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🕌</div>
+      <h3>Berbasis Nilai Islami</h3>
+      <p>Setiap konsep kesehatan dikaitkan dengan dalil Al-Qur'an dan Hadis, menanamkan kesadaran bahwa menjaga kesehatan adalah bagian dari ibadah.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📚</div>
+      <h3>Kurikulum Madrasah</h3>
+      <p>Disusun sistematis sesuai dengan tingkat pemahaman siswa madrasah, dilengkapi dengan evaluasi UTS dan UAS yang terstruktur.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🌟</div>
+      <h3>Holistik & Modern</h3>
+      <p>Mencakup kesehatan fisik, mental, spiritual, hingga kesehatan reproduksi remaja dengan pendekatan yang ilmiah dan mudah dipahami.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAFTAR BAB -->
+<section id="chapters" class="container">
+  <div class="section-title">
+    <h2>Daftar Isi Bab</h2>
+    <p>10 bab komprehensif yang akan membimbing Anda menuju kesehatan holistik</p>
+  </div>
+  
+  <div class="chapters-grid">
+    <div class="chapter-card">
+      <div class="number">01</div>
+      <h3>Pengantar Kesehatan dalam Islam</h3>
+      <p>Memahami konsep sehat dalam perspektif Al-Qur'an dan Hadis, serta tanggung jawab manusia sebagai khalifah terhadap tubuhnya.</p>
+      <a href="1.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">02</div>
+      <h3>Thaharah: Kebersihan Diri & Lingkungan</h3>
+      <p>Panduan lengkap tentang bersuci, kebersihan pakaian, tubuh, dan lingkungan sekitar sebagai fondasi kesehatan preventif.</p>
+      <a href="2.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">03</div>
+      <h3>Pola Makan Sehat dan Halal</h3>
+      <p>Prinsip gizi seimbang, memilih makanan halal dan thayyib, serta bahaya junk food bagi pertumbuhan remaja madrasah.</p>
+      <a href="3.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">04</div>
+      <h3>Kesehatan Mental dan Spiritual</h3>
+      <p>Mengelola stres, kecemasan, dan membangun ketahanan mental melalui dzikir, shalat khusyuk, dan pola pikir positif Islami.</p>
+      <a href="4.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">05</div>
+      <h3>Olahraga dan Kebugaran Jasmani</h3>
+      <p>Jenis olahraga yang dianjurkan dalam Islam (seperti memanah, berenang, berkuda) dan rutinitas kebugaran harian.</p>
+      <a href="5.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">06</div>
+      <h3>Pencegahan Penyakit Menular</h3>
+      <p>Memahami epidemiologi dasar, pentingnya vaksinasi, dan protokol kesehatan dalam mencegah penyebaran penyakit di lingkungan madrasah.</p>
+      <a href="6.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">07</div>
+      <h3>Pertolongan Pertama pada Kecelakaan (P3K)</h3>
+      <p>Langkah-langkah praktis dan tenang dalam menangani luka, pingsan, atau keadaan darurat medis sebelum bantuan profesional tiba.</p>
+      <a href="7.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card uts">
+      <div class="number">08</div>
+      <h3>Ujian Tengah Semester (UTS)</h3>
+      <p>Evaluasi komprehensif untuk mengukur pemahaman siswa terhadap materi Bab 1 hingga Bab 7, dilengkapi dengan kunci jawaban dan pembahasan.</p>
+      <a href="8.html" class="btn">Mulai Ujian →</a>
+    </div>
+    
+    <div class="chapter-card">
+      <div class="number">09</div>
+      <h3>Menuju Generasi Sehat & Berakhlak Mulia (HOTS)</h3>
+      <p>Pendalaman materi untuk mewujudkan generasi yang sehat dan berakhlak mulia melalui pendekatan berpikir tingkat tinggi (HOTS).</p>
+      <a href="9.html" class="btn">Baca Bab →</a>
+    </div>
+    
+    <div class="chapter-card uas">
+      <div class="number">10</div>
+      <h3>Menyusun Menuju Generasi Sehat & Berakhlak Mulia</h3>
+      <p>Evaluasi akhir berupa penyusunan dan pengerjaan 4 latihan berbasis HOTS sebagai tolak ukur capaian menjadi generasi sehat dan berakhlak mulia.</p>
+      <a href="10.html" class="btn">Mulai Ujian →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG PENULIS -->
+<section id="author" class="author-section">
+  <div class="section-title">
+    <h2>Tentang Penulis</h2>
+    <p>Kenali lebih dekat penulis buku ini</p>
+  </div>
+  
+  <div class="author-card">
+    <!-- FOTO PENULIS -->
+    <div class="author-photo">
+      <img src="author.jpeg" alt="Fitrah Ramadhan" class="author-img" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><circle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22%230d9488%22/><text x=%22100%22 y=%22110%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22>??</text></svg>';">
+    </div>
+    
+    <h3>Fitrah Ramadhan</h3>
+    <p class="author-title">Mahasiswa S1 Pendidikan Bahasa Arab</p>
+    <p class="author-institution">IAIN Curup</p>
+    <p class="author-bio">
+      Sebagai seorang pendidik dan penulis yang berkecimpung di dunia pendidikan Islam, saya berkomitmen untuk menghadirkan literatur kesehatan yang tidak hanya ilmiah, tetapi juga selaras dengan nilai-nilai keislaman. Buku ini adalah dedikasi untuk generasi madrasah yang sehat, cerdas, dan berakhlak mulia.
+    </p>
+    <a href="mailto:romadhanfitrah6@gmail.com" class="author-email">📧 romadhanfitrah6@gmail.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="copyright">© 2026 Fitrah Ramadhan. All Rights Reserved.</p>
+  <p class="institution">Diterbitkan untuk Tingkat Madrasah | IAIN Curup</p>
+</footer>
+
+</body>
+</html>
